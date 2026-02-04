@@ -28,8 +28,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid --no-daemon
         
-- name: Upload patches JAR
+      - name: Upload patches
         uses: actions/upload-artifact@v3
         with:
-          name: patches
-          path: patches/build/libs/*.jar
+          name: patches-mpp
+          path: patches/build/libs/*.mpp  
+
